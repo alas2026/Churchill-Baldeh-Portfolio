@@ -8,7 +8,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { PROFILE, SOCIAL_CHANNELS } from '../data/portfolioData';
+import { PROFILE, SOCIAL_CHANNELS, YOUTUBE_CHANNEL_URL } from '../data/portfolioData';
 
 export function ContactFooterSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -53,7 +53,7 @@ export function ContactFooterSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Direct Contact & Social Channels */}
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-wide text-[#946E1F]">
+              <p className="text-xs font-semibold tracking-wide text-[#8B6914]">
                 07. Enquiries &amp; Representation
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1D3A]">
@@ -66,10 +66,10 @@ export function ContactFooterSection() {
               </p>
 
               {/* Direct Directory */}
-              <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+              <div className="mt-8 bg-white border border-[#D4AF37]/40 rounded-2xl p-6 space-y-5">
                 <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-[#946E1F] mt-1 shrink-0" />
+                    <Mail className="w-4 h-4 text-[#8B6914] mt-1 shrink-0" />
                     <div>
                       <p className="text-xs font-medium text-slate-500">Email</p>
                       <a
@@ -83,7 +83,7 @@ export function ContactFooterSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0B1D3A] bg-[#FAF5E6] border border-[#D4AF37]/40 hover:bg-[#D4AF37]/20 rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
                     {copiedEmail ? (
                       <>
@@ -92,7 +92,7 @@ export function ContactFooterSection() {
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-3.5 h-3.5 text-[#8B6914]" />
                         <span>Copy</span>
                       </>
                     )}
@@ -100,14 +100,14 @@ export function ContactFooterSection() {
                 </div>
 
                 <div className="flex items-start gap-3 pb-4 border-b border-slate-100">
-                  <Phone className="w-4 h-4 text-[#946E1F] mt-1 shrink-0" />
+                  <Phone className="w-4 h-4 text-[#8B6914] mt-1 shrink-0" />
                   <div>
                     <p className="text-xs font-medium text-slate-500">Telephone</p>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono tabular-nums text-sm font-medium text-[#0B1D3A]">
                       {PROFILE.phones.map((phone, idx) => (
                         <span key={phone} className="inline-flex items-center gap-3">
                           {idx > 0 && (
-                            <span aria-hidden="true" className="text-slate-300 font-sans">
+                            <span aria-hidden="true" className="text-[#D4AF37] font-sans">
                               /
                             </span>
                           )}
@@ -124,7 +124,7 @@ export function ContactFooterSection() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#946E1F] mt-1 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#8B6914] mt-1 shrink-0" />
                   <div>
                     <p className="text-xs font-medium text-slate-500">Location</p>
                     <p className="text-sm font-semibold text-[#0B1D3A]">
@@ -135,37 +135,58 @@ export function ContactFooterSection() {
               </div>
 
               {/* Social Media Channels */}
-              <div className="mt-6 bg-white border border-slate-200 rounded-2xl p-6">
+              <div className="mt-6 bg-white border border-[#D4AF37]/40 rounded-2xl p-6">
                 <h3 className="text-sm font-semibold text-[#0B1D3A]">
                   Digital &amp; Broadcast Channels
                 </h3>
                 <div className="mt-4 divide-y divide-slate-100">
                   {SOCIAL_CHANNELS.map((channel) => (
                     <div key={channel.platform} className="py-3 first:pt-1 last:pb-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveSocialNote(
-                            activeSocialNote === channel.platform ? null : channel.platform
-                          )
-                        }
-                        className="w-full flex items-center justify-between gap-4 text-left group"
-                      >
-                        <div>
-                          <p className="text-sm font-semibold text-[#0B1D3A] group-hover:text-[#946E1F] transition-colors">
-                            {channel.platform}
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            {channel.handlePlaceholder}
-                          </p>
-                        </div>
-                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B1D3A] transition-colors shrink-0" />
-                      </button>
+                      {channel.url ? (
+                        <a
+                          href={channel.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full flex items-center justify-between gap-4 text-left group"
+                        >
+                          <div>
+                            <p className="text-sm font-semibold text-[#0B1D3A] group-hover:text-[#8B6914] transition-colors">
+                              {channel.platform}
+                            </p>
+                            <p className="text-xs text-slate-600">
+                              {channel.handlePlaceholder}
+                            </p>
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-[#8B6914] group-hover:text-[#0B1D3A] transition-colors shrink-0" />
+                        </a>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveSocialNote(
+                                activeSocialNote === channel.platform ? null : channel.platform
+                              )
+                            }
+                            className="w-full flex items-center justify-between gap-4 text-left group"
+                          >
+                            <div>
+                              <p className="text-sm font-semibold text-[#0B1D3A] group-hover:text-[#8B6914] transition-colors">
+                                {channel.platform}
+                              </p>
+                              <p className="text-xs text-slate-500">
+                                {channel.handlePlaceholder}
+                              </p>
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 text-[#8B6914] group-hover:text-[#0B1D3A] transition-colors shrink-0" />
+                          </button>
 
-                      {activeSocialNote === channel.platform && (
-                        <p className="mt-2 text-xs text-[#946E1F] bg-[#F8F9FB] px-3 py-2 rounded-lg border border-slate-200">
-                          Placeholder profile slot — {channel.note}.
-                        </p>
+                          {activeSocialNote === channel.platform && (
+                            <p className="mt-2 text-xs text-[#8B6914] bg-[#FAF5E6] px-3 py-2 rounded-lg border border-[#D4AF37]/40">
+                              Placeholder profile slot — {channel.note}.
+                            </p>
+                          )}
+                        </>
                       )}
                     </div>
                   ))}
@@ -174,7 +195,7 @@ export function ContactFooterSection() {
             </div>
 
             {/* Right Inquiry Form */}
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-7 sm:p-10">
+            <div className="lg:col-span-7 bg-white border border-[#D4AF37]/40 rounded-2xl p-7 sm:p-10">
               <h3 className="font-display text-2xl font-bold text-[#0B1D3A]">
                 Send a Professional Inquiry
               </h3>
@@ -184,22 +205,22 @@ export function ContactFooterSection() {
               </p>
 
               {submitted ? (
-                <div className="mt-8 p-6 rounded-xl bg-[#F8F9FB] border border-slate-200 space-y-4">
+                <div className="mt-8 p-6 rounded-xl bg-[#FAF5E6] border border-[#D4AF37]/50 space-y-4">
                   <p className="text-base font-semibold text-[#0B1D3A]">
                     Inquiry Prepared for {PROFILE.name}
                   </p>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-700 leading-relaxed">
                     Your inquiry details have been prepared. Click below to open your email
                     client and send directly to{' '}
-                    <span className="font-medium text-[#0B1D3A]">{PROFILE.email}</span>, or reset
+                    <span className="font-semibold text-[#0B1D3A]">{PROFILE.email}</span>, or reset
                     the form to draft another message.
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#0B1D3A] rounded-lg hover:bg-[#132B52] transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] transition-colors"
                     >
-                      <Mail className="w-4 h-4 text-[#D1AE62]" />
+                      <Mail className="w-4 h-4 text-[#0B1D3A]" />
                       <span>Open in Email Client</span>
                     </a>
                     <button
@@ -214,7 +235,7 @@ export function ContactFooterSection() {
                           message: '',
                         });
                       }}
-                      className="px-4 py-2.5 text-xs font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors"
+                      className="px-4 py-2.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors"
                     >
                       New Inquiry
                     </button>
@@ -239,7 +260,7 @@ export function ContactFooterSection() {
                           setFormState((prev) => ({ ...prev, name: e.target.value }))
                         }
                         placeholder="Your full name"
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#0B1D3A]"
+                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
                       />
                     </div>
                     <div>
@@ -257,7 +278,7 @@ export function ContactFooterSection() {
                           setFormState((prev) => ({ ...prev, organization: e.target.value }))
                         }
                         placeholder="Company or agency (optional)"
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#0B1D3A]"
+                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
                       />
                     </div>
                   </div>
@@ -279,7 +300,7 @@ export function ContactFooterSection() {
                           setFormState((prev) => ({ ...prev, email: e.target.value }))
                         }
                         placeholder="you@example.com"
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#0B1D3A]"
+                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
                       />
                     </div>
                     <div>
@@ -295,7 +316,7 @@ export function ContactFooterSection() {
                         onChange={(e) =>
                           setFormState((prev) => ({ ...prev, topic: e.target.value }))
                         }
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#0B1D3A]"
+                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
                       >
                         <option>Strategic Communications &amp; Corporate Affairs</option>
                         <option>Television Presenting &amp; Event Hosting</option>
@@ -322,7 +343,7 @@ export function ContactFooterSection() {
                         setFormState((prev) => ({ ...prev, message: e.target.value }))
                       }
                       placeholder="Share details regarding your engagement, collaboration or opportunity..."
-                      className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#0B1D3A] resize-y"
+                      className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37] resize-y"
                     />
                   </div>
 
@@ -332,9 +353,9 @@ export function ContactFooterSection() {
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0B1D3A] rounded-lg hover:bg-[#132B52] transition-colors duration-150 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] transition-colors duration-150 whitespace-nowrap shrink-0"
                     >
-                      <Send className="w-4 h-4 text-[#D1AE62]" />
+                      <Send className="w-4 h-4 text-[#0B1D3A]" />
                       <span>Prepare Inquiry</span>
                     </button>
                   </div>
@@ -346,14 +367,14 @@ export function ContactFooterSection() {
       </section>
 
       {/* Executive Footer */}
-      <footer className="bg-[#071327] text-slate-300 border-t border-[#132B52]">
+      <footer className="bg-[#071327] text-slate-300 border-t border-[#D4AF37]/30">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-12">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-10 border-b border-white/10">
             <div className="max-w-md">
               <p className="font-display text-xl font-semibold text-white">
                 {PROFILE.name}
               </p>
-              <p className="mt-1.5 text-xs font-medium text-[#D1AE62]">
+              <p className="mt-1.5 text-xs font-medium text-[#DFBC5E]">
                 {PROFILE.fullTitle}
               </p>
               <p className="mt-3 text-sm text-slate-400 italic font-display">
@@ -363,7 +384,7 @@ export function ContactFooterSection() {
 
             <div className="flex flex-wrap gap-x-10 gap-y-6 text-sm">
               <div>
-                <p className="text-xs font-semibold text-white mb-3">Navigation</p>
+                <p className="text-xs font-semibold text-[#DFBC5E] mb-3">Navigation</p>
                 <ul className="space-y-2 text-xs text-slate-400">
                   <li>
                     <a href="#about" className="hover:text-white transition-colors">
@@ -394,7 +415,7 @@ export function ContactFooterSection() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-white mb-3">Direct Contact</p>
+                <p className="text-xs font-semibold text-[#DFBC5E] mb-3">Direct Contact</p>
                 <ul className="space-y-2 text-xs text-slate-400">
                   <li>{PROFILE.location}</li>
                   <li>
@@ -415,7 +436,17 @@ export function ContactFooterSection() {
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400">
             <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-            <p>Instagram · Facebook · LinkedIn · YouTube</p>
+            <p className="text-[#DFBC5E]/80">
+              Instagram · Facebook · LinkedIn ·{' '}
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[#DFBC5E]/50 hover:text-white transition-colors"
+              >
+                YouTube
+              </a>
+            </p>
           </div>
         </div>
       </footer>

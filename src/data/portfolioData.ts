@@ -200,29 +200,29 @@ export const VIDEO_PLACEHOLDERS: VideoPlaceholder[] = [
   {
     id: 'lets-vibe-ep-1',
     title: "Let's Vibe — Feature Episode Showcase",
-    format: 'Full Episode · YouTube Embed Slot',
+    format: 'Featured Video · YouTube Embed',
     productionNote: 'Fandema Multimedia Collaboration · QTV Broadcast',
     description:
-      'Primary video slot reserved for full episodes of Let’s Vibe with Churchill Baldeh. Connect a YouTube episode URL to play directly inside the portfolio.',
-    youtubeEmbedUrl: '',
+      "Featured video presentation from Let's Vibe with Churchill Baldeh, highlighting on-screen hosting, creative interviews and broadcast storytelling.",
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/1XkPGi2xKho',
   },
   {
     id: 'lets-vibe-interviews',
     title: 'Artists, Creatives & Guest Conversations',
-    format: 'Interview Highlight · YouTube Embed Slot',
+    format: 'Interview Highlight · YouTube Embed',
     productionNote: 'On-Screen Hosting & Interviewing',
     description:
       'Dedicated video showcase for studio interviews and creative conversations hosted by Churchill Baldeh.',
-    youtubeEmbedUrl: '',
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/UiaOZTm601s',
   },
   {
     id: 'lets-vibe-bts',
     title: 'Production & Broadcast Highlights',
-    format: 'Behind the Scenes · YouTube Embed Slot',
+    format: 'Behind the Scenes · YouTube Embed',
     productionNote: 'Programme Development & Studio Preparation',
     description:
-      'Reserved space for behind-the-scenes clips, promotional teasers and broadcast highlights from Let’s Vibe.',
-    youtubeEmbedUrl: '',
+      "Behind-the-scenes clips, promotional teasers and broadcast preparation highlights from Let's Vibe with Churchill Baldeh.",
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/TF1YCMrZzwQ',
   },
 ];
 
@@ -369,6 +369,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
 ];
 
+export const YOUTUBE_CHANNEL_URL =
+  'https://youtube.com/@churchillbaldeh7336?si=Krhrt_o3CvUeZMyx';
+
 export const SOCIAL_CHANNELS: SocialChannel[] = [
   {
     platform: 'LinkedIn',
@@ -378,9 +381,9 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
   },
   {
     platform: 'YouTube',
-    handlePlaceholder: 'youtube.com/@letsvibewithchurchill',
-    url: '',
-    note: "Add official YouTube channel URL for Let's Vibe & showreels",
+    handlePlaceholder: '@churchillbaldeh7336',
+    url: YOUTUBE_CHANNEL_URL,
+    note: "Official YouTube channel for Churchill Baldeh & Let's Vibe",
   },
   {
     platform: 'Instagram',

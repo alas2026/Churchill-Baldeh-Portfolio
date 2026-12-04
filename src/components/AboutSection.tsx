@@ -11,7 +11,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Biography Column */}
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-wide text-[#946E1F]">
+            <p className="text-xs font-semibold tracking-wide text-[#8B6914]">
               01. Executive Profile
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1D3A]">
@@ -28,7 +28,7 @@ export function AboutSection() {
           {/* Right Structured Columns: Interests & Languages */}
           <div className="lg:col-span-5 space-y-10">
             {/* Professional Interests */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#D4AF37]/40 rounded-2xl p-6 sm:p-8">
               <h3 className="font-display text-xl font-semibold text-[#0B1D3A]">
                 Professional Interests
               </h3>
@@ -36,7 +36,7 @@ export function AboutSection() {
                 Core areas guiding ongoing academic study and career direction.
               </p>
 
-              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-slate-100 pt-5">
+              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-[#D4AF37]/25 pt-5">
                 {PROFESSIONAL_INTERESTS.map((interest) => (
                   <li
                     key={interest}
@@ -49,7 +49,7 @@ export function AboutSection() {
             </div>
 
             {/* Languages */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#D4AF37]/40 rounded-2xl p-6 sm:p-8">
               <h3 className="font-display text-xl font-semibold text-[#0B1D3A]">
                 Languages
               </h3>
@@ -57,7 +57,7 @@ export function AboutSection() {
                 Multilingual communication across national and international contexts.
               </p>
 
-              <dl className="mt-6 divide-y divide-slate-100 border-t border-slate-100">
+              <dl className="mt-6 divide-y divide-slate-100 border-t border-[#D4AF37]/25">
                 {LANGUAGES.map((lang) => (
                   <div
                     key={lang.name}
@@ -69,7 +69,7 @@ export function AboutSection() {
                     <dd className="text-sm text-slate-600 text-right">
                       <span>{lang.proficiency}</span>
                       {lang.note && (
-                        <span className="text-[#946E1F]"> · {lang.note}</span>
+                        <span className="text-[#8B6914] font-medium"> · {lang.note}</span>
                       )}
                     </dd>
                   </div>

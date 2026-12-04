@@ -6,7 +6,7 @@ export function ExperienceSection() {
     <section id="experience" className="bg-white border-b border-slate-200/80 py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-[#946E1F]">
+          <p className="text-xs font-semibold tracking-wide text-[#8B6914]">
             02. Career Trajectory
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1D3A]">
@@ -19,7 +19,7 @@ export function ExperienceSection() {
         </div>
 
         {/* Career Timeline */}
-        <div className="mt-12 divide-y divide-slate-200 border-t border-slate-200">
+        <div className="mt-12 divide-y divide-slate-200 border-t border-[#D4AF37]/40">
           {EXPERIENCE_TIMELINE.map((item, index) => (
             <article
               key={item.id}
@@ -28,10 +28,10 @@ export function ExperienceSection() {
               {/* Date & Organization Column */}
               <div className="lg:col-span-4">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono tabular-nums text-xs font-medium text-[#946E1F]">
+                  <span className="font-mono tabular-nums text-xs font-semibold text-[#8B6914]">
                     0{index + 1}
                   </span>
-                  <span aria-hidden="true" className="h-px w-6 bg-slate-300" />
+                  <span aria-hidden="true" className="h-px w-6 bg-[#D4AF37]" />
                   <span className="font-mono tabular-nums text-sm font-medium text-slate-700">
                     {item.period}
                   </span>
@@ -62,7 +62,7 @@ export function ExperienceSection() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 w-1.5 h-1.5 rounded-full bg-[#B89242] shrink-0"
+                        className="mt-2 w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0"
                       />
                       <span>{point}</span>
                     </li>
@@ -70,16 +70,16 @@ export function ExperienceSection() {
                 </ul>
 
                 {item.programmes && item.programmes.length > 0 && (
-                  <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <div className="mt-6 pt-5 border-t border-[#D4AF37]/30 flex flex-wrap items-center gap-x-6 gap-y-2">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B1D3A]">
-                      <Tv className="w-4 h-4 text-[#946E1F]" />
+                      <Tv className="w-4 h-4 text-[#8B6914]" />
                       <span>Associated Television Programmes</span>
                     </span>
                     <div className="flex items-center gap-2 text-sm font-medium text-[#0B1D3A]">
                       {item.programmes.map((prog, pIdx) => (
                         <span key={prog} className="inline-flex items-center gap-2">
                           {pIdx > 0 && (
-                            <span aria-hidden="true" className="text-slate-300">
+                            <span aria-hidden="true" className="text-[#D4AF37]">
                               ·
                             </span>
                           )}
