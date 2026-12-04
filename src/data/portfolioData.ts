@@ -73,7 +73,7 @@ export const PROFILE = {
   fullTitle: 'Marketing & Media Professional | Strategic Communications | Corporate Affairs',
   location: 'The Gambia',
   email: 'churboy7@gmail.com',
-  phones: ['+220 3148111', '+220 7005050'],
+  phones: ['+220 833148111', '+220 877005050'],
   tagline:
     'Beyond the Microphone. Beyond the Marketplace. Building Influence Through Communication, Knowledge and Impact.',
   heroIntro: [
