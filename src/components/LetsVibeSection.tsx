@@ -1,0 +1,307 @@
+import { useEffect, useState } from 'react';
+import { Play, Tv, Video, X } from 'lucide-react';
+import {
+  LETS_VIBE_DETAILS,
+  VIDEO_PLACEHOLDERS,
+  type VideoPlaceholder,
+} from '../data/portfolioData';
+
+function extractYouTubeId(input: string): string | null {
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+export function LetsVibeSection() {
+  const [activeVideo, setActiveVideo] = useState<VideoPlaceholder | null>(null);
+  const [customUrls, setCustomUrls] = useState<Record<string, string>>({});
+  const [urlInput, setUrlInput] = useState('');
+  const [urlError, setUrlError] = useState('');
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveVideo(null);
+      }
+    };
+    if (activeVideo) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeVideo]);
+
+  const openModal = (slot: VideoPlaceholder) => {
+    setActiveVideo(slot);
+    setUrlInput(customUrls[slot.id] ?? '');
+    setUrlError('');
+  };
+
+  const handleConnectYoutube = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeVideo) return;
+    const videoId = extractYouTubeId(urlInput);
+    if (!videoId) {
+      setUrlError('Enter a valid YouTube video URL (youtube.com/watch?v=... or youtu.be/...).');
+      return;
+    }
+    setCustomUrls((prev) => ({
+      ...prev,
+      [activeVideo.id]: `https://www.youtube.com/embed/${videoId}`,
+    }));
+    setUrlError('');
+  };
+
+  const handleResetSlot = () => {
+    if (!activeVideo) return;
+    setCustomUrls((prev) => {
+      const next = { ...prev };
+      delete next[activeVideo.id];
+      return next;
+    });
+    setUrlInput('');
+    setUrlError('');
+  };
+
+  return (
+    <section
+      id="lets-vibe"
+      className="bg-[#0B1D3A] text-white border-b border-[#132B52] py-16 lg:py-24"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        {/* Top Overview Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-semibold tracking-wide text-[#D1AE62]">
+              03. {LETS_VIBE_DETAILS.kicker}
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+              {LETS_VIBE_DETAILS.title}
+            </h2>
+            <p className="mt-5 text-[15px] sm:text-base text-slate-300 leading-[1.75]">
+              {LETS_VIBE_DETAILS.summary}
+            </p>
+
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-300">
+              <span className="inline-flex items-center gap-2">
+                <Video className="w-4 h-4 text-[#D1AE62]" />
+                <span>Production: Fandema Multimedia</span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Tv className="w-4 h-4 text-[#D1AE62]" />
+                <span>Television Broadcast: QTV</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Programme Pillars */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {LETS_VIBE_DETAILS.pillars.map((pillar, idx) => (
+              <div
+                key={pillar.heading}
+                className="bg-[#0F264B] border border-white/10 rounded-xl p-6"
+              >
+                <span className="font-mono tabular-nums text-xs text-[#D1AE62]">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-2 text-base font-semibold text-white">
+                  {pillar.heading}
+                </h3>
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Embedded Video & YouTube Placeholders */}
+        <div className="mt-14 pt-12 border-t border-white/15">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                Broadcast &amp; YouTube Video Showcase
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-300 max-w-2xl">
+                Dedicated episode, interview and behind-the-scenes video slots ready to connect
+                directly to the Let&apos;s Vibe YouTube channel. Select any slot to preview or test
+                a YouTube embed link.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {VIDEO_PLACEHOLDERS.map((slot) => {
+              const connectedEmbed = customUrls[slot.id];
+
+              return (
+                <article
+                  key={slot.id}
+                  className="bg-[#071327] border border-white/15 rounded-2xl overflow-hidden flex flex-col"
+                >
+                  {/* 16:9 Broadcast Frame */}
+                  <div className="relative aspect-video bg-gradient-to-br from-[#10284E] to-[#071327] border-b border-white/10">
+                    {connectedEmbed ? (
+                      <iframe
+                        src={connectedEmbed}
+                        title={slot.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openModal(slot)}
+                        className="group w-full h-full flex flex-col items-center justify-center p-6 text-center hover:bg-white/[0.03] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D1AE62]"
+                        aria-label={`Open video slot: ${slot.title}`}
+                      >
+                        <span className="w-12 h-12 rounded-full border border-[#D1AE62]/60 bg-[#0B1D3A]/90 flex items-center justify-center text-[#D1AE62] group-hover:scale-105 group-hover:border-[#D1AE62] transition-transform duration-150">
+                          <Play className="w-5 h-5 ml-0.5" />
+                        </span>
+                        <span className="mt-3 text-xs font-medium tracking-wide text-[#D1AE62]">
+                          {slot.format}
+                        </span>
+                        <span className="mt-1 text-xs text-slate-300">
+                          Click to preview or connect YouTube link
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Metadata & Action */}
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-slate-400">
+                        {slot.productionNote}
+                      </p>
+                      <h4 className="mt-1.5 font-display text-lg font-semibold text-white">
+                        {slot.title}
+                      </h4>
+                      <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                        {slot.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                      <span className="text-xs text-slate-400">
+                        {connectedEmbed ? 'YouTube Embed Connected' : 'YouTube Embed Ready'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openModal(slot)}
+                        className="text-xs font-semibold text-[#D1AE62] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {connectedEmbed ? 'Manage Video' : 'Connect / Preview'}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Video / YouTube Embed Preview Modal */}
+      {activeVideo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="video-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6"
+          onClick={() => setActiveVideo(null)}
+        >
+          <div
+            className="w-full max-w-3xl bg-[#0B1D3A] border border-white/20 rounded-2xl overflow-hidden text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-4 border-b border-white/15 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium text-[#D1AE62]">
+                  {activeVideo.productionNote}
+                </p>
+                <h3 id="video-modal-title" className="font-display text-xl font-semibold">
+                  {activeVideo.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video modal"
+                className="w-10 h-10 rounded-lg border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-6">
+              <div className="aspect-video rounded-xl overflow-hidden bg-[#071327] border border-white/15 flex items-center justify-center">
+                {customUrls[activeVideo.id] ? (
+                  <iframe
+                    src={customUrls[activeVideo.id]}
+                    title={activeVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                ) : (
+                  <div className="max-w-md px-6 text-center">
+                    <Video className="w-10 h-10 text-[#D1AE62] mx-auto mb-3" />
+                    <p className="text-sm font-semibold text-white">
+                      YouTube Channel Integration Slot
+                    </p>
+                    <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                      {activeVideo.description}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <form onSubmit={handleConnectYoutube} className="space-y-3">
+                <label
+                  htmlFor="youtube-url-input"
+                  className="block text-xs font-medium text-slate-300"
+                >
+                  Preview a YouTube Episode Link in this Slot
+                </label>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    id="youtube-url-input"
+                    type="url"
+                    value={urlInput}
+                    onChange={(e) => setUrlInput(e.target.value)}
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    className="flex-1 px-4 py-2.5 text-sm bg-[#071327] border border-white/20 rounded-lg text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D1AE62]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 text-xs font-semibold text-[#0B1D3A] bg-[#D1AE62] rounded-lg hover:bg-[#dec07d] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    Load YouTube Video
+                  </button>
+                  {customUrls[activeVideo.id] && (
+                    <button
+                      type="button"
+                      onClick={handleResetSlot}
+                      className="px-4 py-2.5 text-xs font-medium text-slate-300 border border-white/20 rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                {urlError && (
+                  <p className="text-xs text-amber-300" role="alert">
+                    {urlError}
+                  </p>
+                )}
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

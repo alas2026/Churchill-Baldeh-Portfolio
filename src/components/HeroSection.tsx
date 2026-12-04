@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import { ArrowDownRight, Mail, User } from 'lucide-react';
+import { EXECUTIVE_HIGHLIGHTS, PORTRAIT_SRC, PROFILE } from '../data/portfolioData';
+
+export function HeroSection() {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <section id="top" className="bg-white border-b border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-14 lg:pt-16 lg:pb-20">
+        {/* Split-screen Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Typographic Hierarchy */}
+          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+            <div>
+              <p className="text-xs sm:text-sm font-medium text-[#946E1F] tracking-wide mb-4">
+                <span>{PROFILE.location}</span>
+                <span aria-hidden="true" className="mx-2 text-slate-300">
+                  ·
+                </span>
+                <span className="text-slate-600">{PROFILE.subtitle}</span>
+              </p>
+
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B1D3A] leading-[1.08]">
+                {PROFILE.name}
+              </h1>
+
+              <p className="mt-3 text-lg sm:text-xl font-semibold text-[#1E2430]">
+                {PROFILE.title}
+              </p>
+
+              {/* Editorial Tagline */}
+              <blockquote className="mt-6 py-4 border-y border-slate-200 text-base sm:text-lg font-display italic text-[#0B1D3A] leading-relaxed">
+                “{PROFILE.tagline}”
+              </blockquote>
+
+              {/* Professional Introduction */}
+              <div className="mt-6 space-y-4 text-[15px] sm:text-base text-slate-600 leading-[1.7] max-w-2xl">
+                {PROFILE.heroIntro.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            {/* Navigation Actions */}
+            <div className="mt-8 pt-2 flex flex-wrap items-center gap-4">
+              <a
+                href="#experience"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0B1D3A] rounded-lg hover:bg-[#132B52] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1D3A]"
+              >
+                <span>Explore My Portfolio</span>
+                <ArrowDownRight className="w-4 h-4 text-[#D1AE62]" />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B1D3A] bg-white border border-slate-300 rounded-lg hover:border-[#0B1D3A] hover:bg-slate-50 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1D3A]"
+              >
+                <Mail className="w-4 h-4 text-[#946E1F]" />
+                <span>Contact Me</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Portrait Column */}
+          <div className="lg:col-span-5 flex">
+            <div className="relative w-full min-h-[400px] lg:min-h-[540px] rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1D3A]">
+              {!imgError ? (
+                <img
+                  src={PORTRAIT_SRC}
+                  alt="Portrait of Churchill Baldeh, Gambian Marketing and Media Professional"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover object-top"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#0B1D3A] to-[#162D54] text-white">
+                  <User className="w-14 h-14 text-[#D1AE62] mb-4" strokeWidth={1.5} />
+                  <p className="font-display text-2xl font-semibold">{PROFILE.name}</p>
+                  <p className="mt-1 text-sm text-slate-300">{PROFILE.title}</p>
+                </div>
+              )}
+
+              {/* Subtle bottom gradient caption strip */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071327]/90 via-[#071327]/45 to-transparent px-6 pt-12 pb-5">
+                <p className="text-xs font-medium tracking-wide text-[#D1AE62]">
+                  {PROFILE.location} · Media &amp; Strategic Communications
+                </p>
+                <p className="mt-0.5 text-sm font-medium text-white">
+                  QTV Gambia &amp; Let&apos;s Vibe
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Full-width Executive Summary Row */}
+        <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {EXECUTIVE_HIGHLIGHTS.map((item) => (
+            <div key={item.label} className="flex flex-col">
+              <span className="text-xs font-medium text-[#946E1F]">
+                {item.label}
+              </span>
+              <span className="mt-1 font-display text-xl font-semibold text-[#0B1D3A]">
+                {item.value}
+              </span>
+              <span className="mt-1 text-sm text-slate-600 leading-snug">
+                {item.detail}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
