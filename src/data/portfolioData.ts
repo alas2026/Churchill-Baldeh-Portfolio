@@ -317,55 +317,120 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Interviews & Events',
     context: 'Churchill Baldeh · Public Representation',
     description:
-      'Formal appearance representing professional media, hosting and public engagement in The Gambia.',
+      'Formal red-carpet appearance in a tailored burgundy blazer, representing professional media presence, hosting and public engagement in The Gambia.',
     imageSrc: PORTRAIT_SRC,
-    aspectClass: 'md:col-span-2 md:row-span-2',
+    aspectClass: 'aspect-[3/4]',
     featured: true,
   },
   {
-    id: 'tv-after-lunch',
-    title: 'After Lunch — Studio Presentation',
-    category: 'Television & Presenting',
-    context: 'QTV Gambia · Upload Slot',
-    description:
-      'Placeholder frame for television presenting and live hosting stills from After Lunch on QTV Gambia.',
-    aspectClass: 'md:col-span-1 md:row-span-1',
-  },
-  {
-    id: 'tv-saturday-splash',
-    title: 'Saturday Splash — Broadcast Hosting',
-    category: 'Television & Presenting',
-    context: 'QTV Gambia · Upload Slot',
-    description:
-      'Placeholder frame for weekend programme hosting and audience engagement photography from Saturday Splash.',
-    aspectClass: 'md:col-span-1 md:row-span-1',
-  },
-  {
-    id: 'lets-vibe-set',
-    title: "Let's Vibe — Production & Guest Set",
-    category: "Let's Vibe",
-    context: 'Fandema Multimedia & QTV · Upload Slot',
-    description:
-      "Placeholder frame for Let's Vibe studio interviews, artist features and creative guest conversations.",
-    aspectClass: 'md:col-span-1 md:row-span-1',
-  },
-  {
-    id: 'guest-interviews',
-    title: 'Interviews & Guest Engagements',
+    id: 'qtv-5g-field-interview',
+    title: 'Live QTV Field Interview at QCell 5G Launch Event',
     category: 'Interviews & Events',
-    context: 'Media & Stakeholder Engagement · Upload Slot',
+    context: 'QTV Gambia · On-Location Event Coverage',
     description:
-      'Placeholder frame for panel moderation, formal interviews and corporate or public event appearances.',
-    aspectClass: 'md:col-span-1 md:row-span-1',
+      'Churchill Baldeh conducting an on-location interview with a QTV branded microphone alongside a camera operator at the official QCell 5G event, capturing guest reactions and live event energy.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_22.01.48_cb8fa4e3.jpeg',
+    aspectClass: 'aspect-[3/4]',
   },
   {
-    id: 'bts-media',
-    title: 'Behind-the-Scenes Media Activities',
-    category: 'Behind the Scenes',
-    context: 'Production & Marketing Teams · Upload Slot',
+    id: 'lets-vibe-outdoor-acoustic',
+    title: "Let's Vibe — Outdoor Acoustic Artist Interview",
+    category: "Let's Vibe",
+    context: "Let's Vibe · On-Location Creative Conversation",
     description:
-      'Placeholder frame for pre-broadcast preparation, production planning and marketing collaboration on set.',
-    aspectClass: 'md:col-span-2 md:row-span-1',
+      "Seated outdoor interview session for Let's Vibe, featuring Churchill Baldeh and a recording artist equipped with lapel microphones alongside an acoustic guitar in a sunlit courtyard setting.",
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.56.44_9ec5cae9.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-studio-varsity',
+    title: "Let's Vibe — Creative Youth & Music Spotlight",
+    category: "Let's Vibe",
+    context: "Let's Vibe · Studio Guest Feature",
+    description:
+      "In-studio portrait with a featured creative artist following an interview segment focused on contemporary music, artistic identity and youth culture.",
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.55.51_fb463937.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-studio-sequin',
+    title: "Let's Vibe — Entertainment & Talent Showcase",
+    category: "Let's Vibe",
+    context: "Let's Vibe · QTV Broadcast Studio",
+    description:
+      'On-set studio photograph with a featured entertainment guest in front of the broadcast LED wall, celebrating creative style, stage presence and audience engagement.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.45.50_04ee8dc6.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-studio-trio',
+    title: "Let's Vibe — Group Studio Conversation",
+    category: "Let's Vibe",
+    context: "Let's Vibe · Guest & Creative Engagement",
+    description:
+      'Churchill Baldeh standing centre stage with two featured studio guests following a lively group discussion on music, creative collaboration and entertainment.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.47.07_25462de6.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'tv-after-lunch-neon',
+    title: 'After Lunch — Studio Hosting with Featured Guest',
+    category: 'Television & Presenting',
+    context: 'QTV Gambia · After Lunch',
+    description:
+      'Captured on the After Lunch set at QTV Gambia, reflecting warm afternoon television presenting, conversational poise and authentic guest connection.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.47.06_5d0fc707.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'tv-saturday-splash-cultural',
+    title: 'Broadcast Studio — Cultural & National Pride Segment',
+    category: 'Television & Presenting',
+    context: 'QTV Gambia · Studio Presenting',
+    description:
+      'On-set television studio appearance alongside a guest wearing Gambian national-flag colours, highlighting vibrant daytime broadcasting and community engagement.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.47.25_12152b1c.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'tv-studio-backdrop-hoodie',
+    title: 'QTV Studio — Youth & Creative Guest Feature',
+    category: 'Television & Presenting',
+    context: 'QTV Gambia · Television Presenting',
+    description:
+      'Studio portrait set against the scenic river-bridge broadcast backdrop following a live on-air guest conversation and programme segment.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.50.29__1__e1af1593.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'tv-studio-scorpion',
+    title: 'QTV Studio — Entertainment & Festival Spotlight',
+    category: 'Television & Presenting',
+    context: 'QTV Gambia · Programme Hosting',
+    description:
+      'Broadcast studio moment highlighting festival promotion, entertainment coverage and audience-driven storytelling on national television.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.50.29_08b73b77.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'bts-studio-reckless',
+    title: 'Studio Floor — Pre-Broadcast & Set Wrap',
+    category: 'Behind the Scenes',
+    context: 'Behind the Scenes · QTV Studio',
+    description:
+      'Behind-the-scenes studio photograph in front of the vibrant geometric LED panels between live recording segments and camera resets.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.49.16_4eef49f5.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'bts-studio-jersey',
+    title: 'Studio Production — National Pride & Brand Alignment',
+    category: 'Behind the Scenes',
+    context: 'Behind the Scenes · Marketing & Media',
+    description:
+      'Behind-the-scenes moment on the QTV studio floor wearing a Gambian national-team QCell jersey, uniting broadcast presenting with brand visibility and promotional support.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.48.33_6b750cff.jpeg',
+    aspectClass: 'aspect-[3/4]',
   },
 ];
 
@@ -374,12 +439,6 @@ export const YOUTUBE_CHANNEL_URL =
 
 export const SOCIAL_CHANNELS: SocialChannel[] = [
   {
-    platform: 'LinkedIn',
-    handlePlaceholder: 'linkedin.com/in/churchill-baldeh',
-    url: '',
-    note: 'Add official LinkedIn profile URL',
-  },
-  {
     platform: 'YouTube',
     handlePlaceholder: '@churchillbaldeh7336',
     url: YOUTUBE_CHANNEL_URL,
@@ -387,14 +446,26 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
   },
   {
     platform: 'Instagram',
-    handlePlaceholder: '@churchillbaldeh',
-    url: '',
-    note: 'Add official Instagram profile URL',
+    handlePlaceholder: '@churchill_baldeh',
+    url: 'https://www.instagram.com/churchill_baldeh?utm_source=qr',
+    note: 'Official Instagram profile for Churchill Baldeh',
   },
   {
     platform: 'Facebook',
-    handlePlaceholder: 'facebook.com/churchillbaldeh',
+    handlePlaceholder: 'facebook.com/churchill.baldeh',
+    url: 'https://www.facebook.com/churchill.baldeh?mibextid=rS40aB7S9Ucbxw6v',
+    note: 'Official Facebook profile for Churchill Baldeh',
+  },
+  {
+    platform: 'TikTok',
+    handlePlaceholder: '@churchillbaldeh',
+    url: 'https://www.tiktok.com/@churchillbaldeh?_r=1&_t=ZS-9BxMmlo98ev',
+    note: 'Official TikTok profile for Churchill Baldeh',
+  },
+  {
+    platform: 'LinkedIn',
+    handlePlaceholder: 'linkedin.com/in/churchill-baldeh',
     url: '',
-    note: 'Add official Facebook page URL',
+    note: 'Add official LinkedIn profile URL',
   },
 ];

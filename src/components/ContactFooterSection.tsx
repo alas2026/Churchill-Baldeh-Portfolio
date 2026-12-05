@@ -8,7 +8,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { PROFILE, SOCIAL_CHANNELS, YOUTUBE_CHANNEL_URL } from '../data/portfolioData';
+import { PROFILE, SOCIAL_CHANNELS } from '../data/portfolioData';
 
 export function ContactFooterSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -436,17 +436,25 @@ export function ContactFooterSection() {
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400">
             <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-            <p className="text-[#DFBC5E]/80">
-              Instagram · Facebook · LinkedIn ·{' '}
-              <a
-                href={YOUTUBE_CHANNEL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-[#DFBC5E]/50 hover:text-white transition-colors"
-              >
-                YouTube
-              </a>
-            </p>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#DFBC5E]/80">
+              {SOCIAL_CHANNELS.map((channel, idx) => (
+                <span key={channel.platform} className="inline-flex items-center gap-2">
+                  {idx > 0 && <span aria-hidden="true">·</span>}
+                  {channel.url ? (
+                    <a
+                      href={channel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#DFBC5E]/50 hover:text-white transition-colors"
+                    >
+                      {channel.platform}
+                    </a>
+                  ) : (
+                    <span>{channel.platform}</span>
+                  )}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
