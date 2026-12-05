@@ -19,6 +19,7 @@ function extractYouTubeId(input: string): string | null {
 export function LetsVibeSection() {
   const [activeVideo, setActiveVideo] = useState<VideoPlaceholder | null>(null);
   const [customUrls, setCustomUrls] = useState<Record<string, string>>({});
+  const [loadedVideos, setLoadedVideos] = useState<Record<string, boolean>>({});
   const [urlInput, setUrlInput] = useState('');
   const [urlError, setUrlError] = useState('');
 
@@ -156,7 +157,7 @@ export function LetsVibeSection() {
                 >
                   {/* 16:9 Broadcast Frame */}
                   <div className="relative aspect-video bg-gradient-to-br from-[#10284E] to-[#071327] border-b border-[#D4AF37]/20">
-                    {connectedEmbed ? (
+                    {connectedEmbed && loadedVideos[slot.id] ? (
                       <iframe
                         src={connectedEmbed}
                         title={slot.title}
@@ -166,6 +167,27 @@ export function LetsVibeSection() {
                         allowFullScreen
                         className="w-full h-full border-0"
                       />
+                    ) : connectedEmbed ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLoadedVideos((previous) => ({ ...previous, [slot.id]: true }))
+                        }
+                        className="group relative w-full h-full flex items-center justify-center overflow-hidden bg-[#071327] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF37]"
+                        aria-label={`Load video: ${slot.title}`}
+                      >
+                        <img
+                          src={`https://i.ytimg.com/vi/${extractYouTubeId(connectedEmbed)}/hqdefault.jpg`}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                        />
+                        <span className="relative z-10 w-14 h-14 rounded-full bg-[#D4AF37] text-[#0B1D3A] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                          <Play className="w-6 h-6 ml-0.5" />
+                        </span>
+                        <span className="sr-only">Load this YouTube video</span>
+                      </button>
                     ) : (
                       <button
                         type="button"
