@@ -73,7 +73,7 @@ export const PROFILE = {
   fullTitle: 'Marketing & Media Professional | Strategic Communications | Corporate Affairs',
   location: 'The Gambia',
   email: 'churboy7@gmail.com',
-  phones: ['+220 833148111', '+220 877005050'],
+  phones: ['+220 833148111'],
   tagline:
     'Beyond the Microphone. Beyond the Marketplace. Building Influence Through Communication, Knowledge and Impact.',
   heroIntro: [
@@ -129,7 +129,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
       'Programme visibility and content development.',
       'Public representation and collaboration with production and marketing teams.',
     ],
-    programmes: ['After Lunch', 'Saturday Splash'],
+    programmes: ['After Lunch', 'Saturday Splash', "Let's Vibe"],
   },
   {
     id: 'qcell',
