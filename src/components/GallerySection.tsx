@@ -137,6 +137,8 @@ export function GallerySection() {
                     src={item.imageSrc}
                     alt={item.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 )}
@@ -234,6 +236,8 @@ export function GallerySection() {
                     src={activeItem.imageSrc}
                     alt={activeItem.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 )}
