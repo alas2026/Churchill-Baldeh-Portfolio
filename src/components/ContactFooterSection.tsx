@@ -205,7 +205,7 @@ export function ContactFooterSection() {
               </p>
 
               {submitted ? (
-                <div className="mt-8 p-6 rounded-xl bg-[#FAF5E6] border border-[#D4AF37]/50 space-y-4">
+                <div className="mt-8 p-6 rounded-xl bg-[#FAF5E6] border border-[#D4AF37]/50 space-y-4" role="status" aria-live="polite">
                   <p className="text-base font-semibold text-[#0B1D3A]">
                     Inquiry Prepared for {PROFILE.name}
                   </p>
@@ -243,6 +243,9 @@ export function ContactFooterSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                  <p className="text-xs text-slate-500" id="contact-form-note">
+                    This form prepares a message in your email application; it does not send automatically.
+                  </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
@@ -254,6 +257,8 @@ export function ContactFooterSection() {
                       <input
                         id="contact-name"
                         type="text"
+                        autoComplete="name"
+                        maxLength={100}
                         required
                         value={formState.name}
                         onChange={(e) =>
@@ -273,6 +278,8 @@ export function ContactFooterSection() {
                       <input
                         id="contact-org"
                         type="text"
+                        autoComplete="organization"
+                        maxLength={120}
                         value={formState.organization}
                         onChange={(e) =>
                           setFormState((prev) => ({ ...prev, organization: e.target.value }))
@@ -294,6 +301,8 @@ export function ContactFooterSection() {
                       <input
                         id="contact-email"
                         type="email"
+                        autoComplete="email"
+                        maxLength={254}
                         required
                         value={formState.email}
                         onChange={(e) =>
@@ -337,6 +346,7 @@ export function ContactFooterSection() {
                     <textarea
                       id="contact-message"
                       rows={5}
+                      maxLength={4000}
                       required
                       value={formState.message}
                       onChange={(e) =>
