@@ -70,6 +70,9 @@ export function HeroSection() {
                   src={PORTRAIT_SRC}
                   alt="Portrait of Churchill Baldeh, Gambian Marketing and Media Professional"
                   referrerPolicy="no-referrer"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   onError={() => setImgError(true)}
                   className="w-full h-full object-cover object-top"
                 />
