@@ -183,6 +183,22 @@ export function GallerySection() {
           aria-labelledby="gallery-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6"
           onClick={() => setActiveItem(null)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Tab') return;
+            const focusable = event.currentTarget.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            );
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }}
         >
           <div
             className="w-full max-w-4xl bg-white rounded-2xl overflow-hidden border border-[#D4AF37]/50 shadow-2xl"
@@ -202,6 +218,7 @@ export function GallerySection() {
               </div>
               <button
                 type="button"
+                autoFocus
                 onClick={() => setActiveItem(null)}
                 aria-label="Close media lightbox"
                 className="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:text-[#0B1D3A] hover:bg-slate-50 transition-colors"

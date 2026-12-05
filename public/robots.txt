@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://churchill-baldeh-portfolio-scap.vercel.app/sitemap.xml
