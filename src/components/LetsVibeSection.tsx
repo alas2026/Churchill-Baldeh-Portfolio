@@ -160,6 +160,8 @@ export function LetsVibeSection() {
                       <iframe
                         src={connectedEmbed}
                         title={slot.title}
+                        loading="lazy"
+                        referrerPolicy="strict-origin-when-cross-origin"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         className="w-full h-full border-0"
