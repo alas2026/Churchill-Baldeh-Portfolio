@@ -225,6 +225,15 @@ export const VIDEO_PLACEHOLDERS: VideoPlaceholder[] = [
       "Behind-the-scenes clips, promotional teasers and broadcast preparation highlights from Let's Vibe with Churchill Baldeh.",
     youtubeEmbedUrl: 'https://www.youtube.com/embed/TF1YCMrZzwQ',
   },
+  {
+    id: 'lets-vibe-special-session',
+    title: "Let's Vibe — Special Broadcast & Conversation",
+    format: 'Special Feature · YouTube Embed',
+    productionNote: 'Fandema Multimedia Collaboration · On-Location & Studio',
+    description:
+      "Extended broadcast feature from Let's Vibe with Churchill Baldeh, bringing candid creative dialogue, audience engagement and storytelling to life.",
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/7kmaAFkyd9I',
+  },
 ];
 
 export const EDUCATION_LIST: EducationItem[] = [
