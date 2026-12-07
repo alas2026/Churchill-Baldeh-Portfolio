@@ -133,6 +133,21 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     programmes: ['After Lunch', 'Saturday Splash', "Let's Vibe"],
   },
   {
+    id: 'qtv-decision-2026',
+    organization: 'QTV – DECISION 2026 National Election Coverage',
+    role: 'Production Assistant',
+    period: 'Selected Project · 2026',
+    location: 'The Gambia',
+    summary:
+      "Selected as a member of QTV's production team for its DECISION 2026 national election coverage.",
+    highlights: [
+      'Supported the planning and execution of election-related broadcast programming.',
+      'Contributed to production coordination for election-day and post-election coverage.',
+      'Worked alongside a multidisciplinary broadcast team supporting political analysis, regional reporting and live election coverage.',
+      'Contributed to the delivery of a major national broadcast initiative focused on electoral processes and public engagement.',
+    ],
+  },
+  {
     id: 'qcell',
     organization: 'QCell',
     role: 'Customer Care / Call Centre Operator',
@@ -354,6 +369,49 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     isLandscape: true,
   },
   {
+    id: 'resort-garden-post-interview',
+    title: 'Resort Garden — Post-Interview Portrait',
+    category: 'Interviews & Events',
+    context: 'On-Location · Media & Guest Engagement',
+    description:
+      'Churchill Baldeh standing alongside his guest beneath palm trees by the resort poolside following an outdoor recording session.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_13.18.59_a5db9f39.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'outdoor-conversation-dialogue',
+    title: 'Outdoor Conversation — Active Dialogue',
+    category: 'Interviews & Events',
+    context: 'On-Location · Hosting & Moderation',
+    description:
+      'Close-up frame of Churchill Baldeh wearing a wireless lapel microphone and gesturing thoughtfully as he guides an outdoor resort discussion.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_13.19.10_e5792ca9.jpeg',
+    aspectClass: 'aspect-[16/10]',
+    isLandscape: true,
+  },
+  {
+    id: 'resort-lawn-guest-perspective',
+    title: 'Resort Lawn Session — Guest Perspective',
+    category: 'Interviews & Events',
+    context: 'On-Location · Guest Feature',
+    description:
+      'Portrait of a featured guest seated in the outdoor studio setup wearing a wireless lapel microphone during a relaxed afternoon exchange.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_13.19.05_f7188e92.jpeg',
+    aspectClass: 'aspect-[16/10]',
+    isLandscape: true,
+  },
+  {
+    id: 'poolside-dialogue-listening',
+    title: 'Poolside Dialogue — Listening & Engagement',
+    category: 'Interviews & Events',
+    context: 'On-Location · Interviewing',
+    description:
+      'Medium shot of Churchill Baldeh seated at the interview table with a wireless lapel mic, engaging warmly with guests against the resort backdrop.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_13.19.06_94f206cd.jpeg',
+    aspectClass: 'aspect-[16/10]',
+    isLandscape: true,
+  },
+  {
     id: 'lets-vibe-outdoor-acoustic',
     title: "Let's Vibe — Outdoor Acoustic Artist Interview",
     category: "Let's Vibe",
@@ -512,6 +570,17 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Behind-the-scenes moment on the QTV studio floor wearing a Gambian national-team QCell jersey, uniting broadcast presenting with brand visibility and promotional support.',
     imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.48.33_6b750cff.jpeg',
     aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'bts-outdoor-moderation-candid',
+    title: 'On-Location Moderation — Candid Moment',
+    category: 'Behind the Scenes',
+    context: 'Behind the Scenes · Outdoor Production',
+    description:
+      'Candid mid-conversation expression captured on set during the resort lawn shoot, highlighting natural delivery and conversational energy.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_13.18.59__2__31ba30c8.jpeg',
+    aspectClass: 'aspect-[16/10]',
+    isLandscape: true,
   },
   {
     id: 'bts-lets-vibe-dual-camera-rig',

@@ -10,11 +10,11 @@ export function ExperienceSection() {
             02. Career Trajectory
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1D3A]">
-            Professional Experience
+            Professional Experience &amp; Selected Projects
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            A progressive career spanning television broadcasting, marketing execution,
-            telecommunications customer relations and technical IT support.
+            A progressive career spanning television broadcasting, national election broadcast
+            production, marketing execution, customer relations and technical IT support.
           </p>
         </div>
 
