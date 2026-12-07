@@ -124,12 +124,16 @@ export function GallerySection() {
           {filteredItems.map((item) => (
             <article
               key={item.id}
-              className="group bg-white border border-[#D4AF37]/40 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-colors duration-200"
+              className={`group bg-white border border-[#D4AF37]/40 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-colors duration-200 ${
+                item.isLandscape ? 'sm:col-span-2' : ''
+              }`}
             >
               <button
                 type="button"
                 onClick={() => setActiveItem(item)}
-                className="relative aspect-[3/4] w-full overflow-hidden bg-[#071327] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF37]"
+                className={`relative ${
+                  item.isLandscape ? 'aspect-[16/10]' : 'aspect-[3/4]'
+                } w-full overflow-hidden bg-[#071327] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF37]`}
                 aria-label={`View ${item.title}`}
               >
                 {item.imageSrc && (
@@ -139,7 +143,9 @@ export function GallerySection() {
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className={`w-full h-full object-cover ${
+                      item.isLandscape ? 'object-center' : 'object-top'
+                    } transition-transform duration-300 group-hover:scale-[1.03]`}
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071327]/90 via-[#071327]/20 to-transparent" />

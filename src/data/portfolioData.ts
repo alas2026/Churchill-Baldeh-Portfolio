@@ -54,6 +54,7 @@ export interface GalleryItem {
   imageSrc?: string;
   aspectClass: string;
   featured?: boolean;
+  isLandscape?: boolean;
 }
 
 export interface SocialChannel {
@@ -333,6 +334,17 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     aspectClass: 'aspect-[3/4]',
   },
   {
+    id: 'resort-lawn-panel-interview',
+    title: 'Resort Lawn — Outdoor Three-Way Conversation',
+    category: 'Interviews & Events',
+    context: 'On-Location · Panel & Guest Dialogue',
+    description:
+      'Daytime outdoor panel conversation seated in rattan armchairs on a sunlit resort lawn, with Churchill Baldeh wearing a lapel microphone while moderating a relaxed discussion between two guests.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.52.19__1__6408def6.jpeg',
+    aspectClass: 'aspect-[16/10]',
+    isLandscape: true,
+  },
+  {
     id: 'lets-vibe-outdoor-acoustic',
     title: "Let's Vibe — Outdoor Acoustic Artist Interview",
     category: "Let's Vibe",
@@ -340,6 +352,46 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     description:
       "Seated outdoor interview session for Let's Vibe, featuring Churchill Baldeh and a recording artist equipped with lapel microphones alongside an acoustic guitar in a sunlit courtyard setting.",
     imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.56.44_9ec5cae9.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-maha-d-hammer',
+    title: "Let's Vibe — Evening Terrace Talk with Maha D Hammer",
+    category: "Let's Vibe",
+    context: "Let's Vibe · Artist Feature",
+    description:
+      "Night-time outdoor terrace interview on Let's Vibe featuring Churchill Baldeh in conversation with Maha D Hammer, seated across woven armchairs with live audio playback.",
+    imageSrc: '/assets/aistudio/MA_AND_MAHA_D_HAMMER_bf25dc99.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-aya-poolside',
+    title: "Let's Vibe — Poolside Session with Aya",
+    category: "Let's Vibe",
+    context: "Let's Vibe · Poolside Artist Conversation",
+    description:
+      "Evening poolside dialogue on Let's Vibe between Churchill Baldeh and recording artist Aya, framed by illuminated tropical foliage and live sound equipment.",
+    imageSrc: '/assets/aistudio/ME_AND_AYA_450a149a.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-fula-gangstar',
+    title: "Let's Vibe — Daytime Terrace Feature with Fula Gangstar",
+    category: "Let's Vibe",
+    context: "Let's Vibe · On-Camera Artist Interview",
+    description:
+      "Daylight terrace broadcast interview on Let's Vibe with Fula Gangstar, captured with cinema camera framing in the foreground during an animated creative exchange.",
+    imageSrc: '/assets/aistudio/ME_AND_FULA_GANGSTAR_a65a7266.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'lets-vibe-t-barry',
+    title: "Let's Vibe — Interview Wrap with T-Barry",
+    category: "Let's Vibe",
+    context: "Let's Vibe · Guest & Artist Engagement",
+    description:
+      "Warm post-interview handshake on the Let's Vibe outdoor stage between Churchill Baldeh and artist T-Barry under evening resort lights.",
+    imageSrc: '/assets/aistudio/ME_AND_T-BARRY_00a57ab9.jpeg',
     aspectClass: 'aspect-[3/4]',
   },
   {
@@ -413,6 +465,26 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     aspectClass: 'aspect-[3/4]',
   },
   {
+    id: 'tv-chilled-studio-panel',
+    title: 'QTV Studio — Chilled Programme Conversation',
+    category: 'Television & Presenting',
+    context: 'QTV Gambia · Studio Discussion',
+    description:
+      'On-set television discussion in front of the QTV studio LED wall displaying "chilled", with Churchill Baldeh seated alongside featured guests during an engaging talk segment.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.52.19__2__0e10e12b.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'tv-studio-group-lineup',
+    title: 'QTV Studio — Collective Guest & Creative Lineup',
+    category: 'Television & Presenting',
+    context: 'QTV Gambia · Broadcast Feature',
+    description:
+      'Full-length studio group portrait with Churchill Baldeh standing centre among four featured guests on the QTV broadcast floor after a collaborative youth and entertainment segment.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.52.19_08ce6e6e.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
     id: 'bts-studio-reckless',
     title: 'Studio Floor — Pre-Broadcast & Set Wrap',
     category: 'Behind the Scenes',
@@ -430,6 +502,16 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     description:
       'Behind-the-scenes moment on the QTV studio floor wearing a Gambian national-team QCell jersey, uniting broadcast presenting with brand visibility and promotional support.',
     imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.48.33_6b750cff.jpeg',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'bts-lets-vibe-dual-camera-rig',
+    title: "Let's Vibe — Night Set & Dual-Camera Production",
+    category: 'Behind the Scenes',
+    context: "Behind the Scenes · Fandema Multimedia Setup",
+    description:
+      "Wide behind-the-scenes production shot showing dual cinema cameras on tripods, live preview monitors and tall studio lighting illuminating Churchill Baldeh and Maha D Hammer on the Let's Vibe terrace stage.",
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_22.03.08_61225bf3.jpeg',
     aspectClass: 'aspect-[3/4]',
   },
 ];
