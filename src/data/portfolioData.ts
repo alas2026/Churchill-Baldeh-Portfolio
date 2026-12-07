@@ -517,8 +517,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Television & Presenting',
     context: 'QTV Gambia · Television Presenting',
     description:
-      'Studio portrait set against the scenic river-bridge broadcast backdrop following a live on-air guest conversation and programme segment.',
-    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.50.29__1__e1af1593.jpeg',
+      'Studio portrait of Churchill Baldeh alongside a featured creative guest and four gold trophies on set in front of the QTV studio LED wall and scenic river broadcast backdrop.',
+    imageSrc: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_14.08.26_6f7bf02e.jpeg',
     aspectClass: 'aspect-[3/4]',
   },
   {
