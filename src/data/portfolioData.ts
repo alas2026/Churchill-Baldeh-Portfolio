@@ -136,7 +136,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     id: 'qtv-decision-2026',
     organization: 'QTV – DECISION 2026 National Election Coverage',
     role: 'Production Assistant',
-    period: 'Selected Project · 2026',
+    period: '2026',
     location: 'The Gambia',
     summary:
       "Selected as a member of QTV's production team for its DECISION 2026 national election coverage.",
