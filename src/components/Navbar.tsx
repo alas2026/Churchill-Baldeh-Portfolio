@@ -1,26 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NamePortraitPreview } from './NamePortraitPreview';
+import { NavPreviewCard, type NavSectionHref } from './NavPreviewCard';
 
-const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: "Let's Vibe", href: '#lets-vibe' },
-  { label: 'Credentials', href: '#credentials' },
-  { label: 'Gallery', href: '#gallery' },
+const NAV_LINKS: { label: string; href: NavSectionHref; alignClass: string }[] = [
+  { label: 'About', href: '#about', alignClass: 'left-0 origin-top-left' },
+  { label: 'Experience', href: '#experience', alignClass: 'left-0 origin-top-left' },
+  { label: "Let's Vibe", href: '#lets-vibe', alignClass: 'left-1/2 -translate-x-1/2 origin-top' },
+  { label: 'Credentials', href: '#credentials', alignClass: 'right-0 origin-top-right' },
+  { label: 'Gallery', href: '#gallery', alignClass: 'right-0 origin-top-right' },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<NavSectionHref | null>(null);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen && !hoveredHref) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false);
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        setHoveredHref(null);
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileOpen]);
+  }, [mobileOpen, hoveredHref]);
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#D4AF37]/30">
@@ -35,20 +40,43 @@ export function Navbar() {
           </a>
         </NamePortraitPreview>
 
-        {/* Zone 2: Concise single-line navigation links */}
+        {/* Zone 2: Concise single-line navigation links with section content preview */}
         <nav
           aria-label="Primary Navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 hover:text-[#0B1D3A] transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isPreviewOpen = hoveredHref === link.href;
+            return (
+              <div
+                key={link.href}
+                className="relative flex items-center"
+                onMouseEnter={() => setHoveredHref(link.href)}
+                onMouseLeave={() => setHoveredHref((prev) => (prev === link.href ? null : prev))}
+                onFocus={() => setHoveredHref(link.href)}
+                onBlur={() => setHoveredHref((prev) => (prev === link.href ? null : prev))}
+              >
+                <a
+                  href={link.href}
+                  onClick={() => setHoveredHref(null)}
+                  className="relative py-1 hover:text-[#0B1D3A] transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                >
+                  {link.label}
+                </a>
+
+                <div
+                  aria-hidden={!isPreviewOpen}
+                  className={`pointer-events-none absolute top-full mt-3 z-50 transition-all duration-200 ease-out ${link.alignClass} ${
+                    isPreviewOpen
+                      ? 'opacity-100 translate-y-0 scale-100'
+                      : 'opacity-0 -translate-y-2 scale-95'
+                  }`}
+                >
+                  <NavPreviewCard href={link.href} />
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Single primary action + mobile menu trigger */}
