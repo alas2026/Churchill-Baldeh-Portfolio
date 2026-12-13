@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE, SOCIAL_CHANNELS } from '../data/portfolioData';
+import { NamePortraitPreview } from './NamePortraitPreview';
 
 export function ContactFooterSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -382,7 +383,11 @@ export function ContactFooterSection() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-10 border-b border-white/10">
             <div className="max-w-md">
               <p className="font-display text-xl font-semibold text-white">
-                {PROFILE.name}
+                <NamePortraitPreview placement="top">
+                  <span className="cursor-pointer transition-colors duration-150 hover:text-[#DFBC5E] decoration-[#D4AF37]/70 hover:underline underline-offset-4">
+                    {PROFILE.name}
+                  </span>
+                </NamePortraitPreview>
               </p>
               <p className="mt-1.5 text-xs font-medium text-[#DFBC5E]">
                 {PROFILE.fullTitle}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownRight, Mail, User } from 'lucide-react';
 import { EXECUTIVE_HIGHLIGHTS, PORTRAIT_SRC, PROFILE } from '../data/portfolioData';
+import { NamePortraitPreview } from './NamePortraitPreview';
 
 export function HeroSection() {
   const [imgError, setImgError] = useState(false);
@@ -22,7 +23,11 @@ export function HeroSection() {
               </p>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B1D3A] leading-[1.08]">
-                {PROFILE.name}
+                <NamePortraitPreview placement="bottom">
+                  <span className="cursor-pointer transition-colors duration-150 hover:text-[#132B52] decoration-[#D4AF37]/70 hover:underline underline-offset-8 decoration-2">
+                    {PROFILE.name}
+                  </span>
+                </NamePortraitPreview>
               </h1>
 
               <p className="mt-3 text-lg sm:text-xl font-semibold text-[#1E2430]">

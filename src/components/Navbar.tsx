@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { NamePortraitPreview } from './NamePortraitPreview';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -24,13 +25,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#D4AF37]/30">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line brand wordmark */}
-        <a
-          href="#top"
-          className="font-display text-xl font-semibold tracking-tight text-[#0B1D3A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
-        >
-          Churchill Baldeh
-        </a>
+        {/* Zone 1: Single-line brand wordmark with hover portrait preview */}
+        <NamePortraitPreview placement="bottom" className="shrink-0">
+          <a
+            href="#top"
+            className="font-display text-xl font-semibold tracking-tight text-[#0B1D3A] whitespace-nowrap shrink-0 hover:text-[#8B6914] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+          >
+            Churchill Baldeh
+          </a>
+        </NamePortraitPreview>
 
         {/* Zone 2: Concise single-line navigation links */}
         <nav

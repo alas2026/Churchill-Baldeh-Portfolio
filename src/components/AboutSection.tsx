@@ -3,6 +3,7 @@ import {
   LANGUAGES,
   PROFESSIONAL_INTERESTS,
 } from '../data/portfolioData';
+import { NamePortraitPreview } from './NamePortraitPreview';
 
 export function AboutSection() {
   return (
@@ -15,7 +16,12 @@ export function AboutSection() {
               01. Executive Profile
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1D3A]">
-              About Churchill Baldeh
+              About{' '}
+              <NamePortraitPreview placement="bottom">
+                <span className="cursor-pointer transition-colors duration-150 hover:text-[#132B52] decoration-[#D4AF37]/70 hover:underline underline-offset-4 decoration-2">
+                  Churchill Baldeh
+                </span>
+              </NamePortraitPreview>
             </h2>
 
             <div className="mt-7 space-y-5 text-[15px] sm:text-base text-slate-700 leading-[1.75]">
