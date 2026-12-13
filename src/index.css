@@ -36,5 +36,37 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    .animate-tagline-marquee {
+      animation: none !important;
+      width: auto !important;
+    }
+    .tagline-marquee-duplicate {
+      display: none !important;
+    }
+    .tagline-marquee-item {
+      white-space: normal !important;
+    }
   }
 }
+
+@keyframes tagline-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-tagline-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tagline-marquee 24s linear infinite;
+}
+
+.tagline-marquee-wrap:hover .animate-tagline-marquee,
+.tagline-marquee-wrap:focus-within .animate-tagline-marquee {
+  animation-play-state: paused;
+}
+

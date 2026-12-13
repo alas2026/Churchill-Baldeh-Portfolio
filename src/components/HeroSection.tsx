@@ -12,7 +12,7 @@ export function HeroSection() {
         {/* Split-screen Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Typographic Hierarchy */}
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-between py-2">
             <div>
               <p className="text-xs sm:text-sm font-semibold text-[#8B6914] tracking-wide mb-4">
                 <span>{PROFILE.location}</span>
@@ -34,9 +34,31 @@ export function HeroSection() {
                 {PROFILE.title}
               </p>
 
-              {/* Editorial Tagline */}
-              <blockquote className="mt-6 py-4 border-y border-[#D4AF37]/50 text-base sm:text-lg font-display italic text-[#0B1D3A] leading-relaxed">
-                “{PROFILE.tagline}”
+              {/* Editorial Tagline — Running Ticker */}
+              <blockquote className="tagline-marquee-wrap relative mt-6 py-4 border-y border-[#D4AF37]/50 overflow-hidden text-base sm:text-lg font-display italic text-[#0B1D3A] leading-relaxed">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent"
+                />
+                <div className="animate-tagline-marquee items-center">
+                  <span className="tagline-marquee-item inline-flex items-center whitespace-nowrap pr-10">
+                    <span>“{PROFILE.tagline}”</span>
+                    <span aria-hidden="true" className="ml-10 text-[#D4AF37] not-italic">
+                      ✦
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="tagline-marquee-duplicate tagline-marquee-item inline-flex items-center whitespace-nowrap pr-10"
+                  >
+                    <span>“{PROFILE.tagline}”</span>
+                    <span className="ml-10 text-[#D4AF37] not-italic">✦</span>
+                  </span>
+                </div>
               </blockquote>
 
               {/* Professional Introduction */}
