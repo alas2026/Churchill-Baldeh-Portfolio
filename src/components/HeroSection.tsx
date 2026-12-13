@@ -10,7 +10,7 @@ export function HeroSection() {
     <section id="top" className="bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-14 lg:pt-16 lg:pb-20">
         {/* Split-screen Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Typographic Hierarchy */}
           <div className="lg:col-span-7 min-w-0 flex flex-col justify-between py-2">
             <div>
@@ -90,8 +90,8 @@ export function HeroSection() {
           </div>
 
           {/* Right Portrait Column */}
-          <div className="lg:col-span-5 flex">
-            <div className="relative w-full min-h-[400px] lg:min-h-[540px] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/60 bg-[#0B1D3A]">
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[390px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/60 bg-[#0B1D3A] shadow-md">
               {!imgError ? (
                 <img
                   src={PORTRAIT_SRC}

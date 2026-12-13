@@ -37,7 +37,7 @@ export function NamePortraitPreview({
       <span
         role="tooltip"
         aria-hidden={!isOpen}
-        className={`pointer-events-none absolute z-50 w-52 sm:w-56 max-w-[calc(100vw-3rem)] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/80 bg-[#0B1D3A] shadow-2xl not-italic tracking-normal font-normal transition-all duration-200 ease-out ${positionClass} ${
+        className={`pointer-events-none absolute z-50 w-44 sm:w-48 max-w-[calc(100vw-3rem)] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/80 bg-[#0B1D3A] shadow-2xl not-italic tracking-normal font-normal transition-all duration-200 ease-out ${positionClass} ${
           isOpen ? 'opacity-100 translate-y-0 scale-100' : hiddenTransformClass
         }`}
       >
