@@ -95,7 +95,7 @@ export function HeroSection() {
                   {PROFILE.location} · Media &amp; Strategic Communications
                 </p>
                 <p className="mt-0.5 text-sm font-medium text-white">
-                  QTV Gambia &amp; Let&apos;s Vibe, After Lunch
+                  QTV Gambia · After Lunch &amp; Let&apos;s Vibe
                 </p>
               </div>
             </div>
