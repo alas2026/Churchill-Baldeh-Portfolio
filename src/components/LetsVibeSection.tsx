@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Play, Tv, Video, X } from 'lucide-react';
 import {
   LETS_VIBE_DETAILS,
@@ -16,12 +16,62 @@ function extractYouTubeId(input: string): string | null {
   return match ? match[1] : null;
 }
 
+function buildYouTubeEmbedUrl(
+  embedUrl: string,
+  { autoplay, mute }: { autoplay: boolean; mute: boolean }
+): string {
+  try {
+    const url = new URL(embedUrl);
+    if (autoplay) {
+      url.searchParams.set('autoplay', '1');
+      url.searchParams.set('playsinline', '1');
+      url.searchParams.set('rel', '0');
+    }
+    if (mute) {
+      url.searchParams.set('mute', '1');
+    } else {
+      url.searchParams.delete('mute');
+    }
+    return url.toString();
+  } catch {
+    return embedUrl;
+  }
+}
+
 export function LetsVibeSection() {
   const [activeVideo, setActiveVideo] = useState<VideoPlaceholder | null>(null);
   const [customUrls, setCustomUrls] = useState<Record<string, string>>({});
-  const [loadedVideos, setLoadedVideos] = useState<Record<string, boolean>>({});
+  const [clickedVideos, setClickedVideos] = useState<Record<string, boolean>>({});
+  const [hoveredVideoId, setHoveredVideoId] = useState<string | null>(null);
+  const hoverTimerRef = useRef<number | null>(null);
   const [urlInput, setUrlInput] = useState('');
   const [urlError, setUrlError] = useState('');
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current !== null) {
+        window.clearTimeout(hoverTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCardMouseEnter = (slotId: string, hasEmbed: boolean) => {
+    if (!hasEmbed || activeVideo) return;
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+    }
+    hoverTimerRef.current = window.setTimeout(() => {
+      setHoveredVideoId(slotId);
+    }, 120);
+  };
+
+  const handleCardMouseLeave = (slotId: string) => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    setHoveredVideoId((prev) => (prev === slotId ? null : prev));
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,6 +86,7 @@ export function LetsVibeSection() {
   }, [activeVideo]);
 
   const openModal = (slot: VideoPlaceholder) => {
+    setHoveredVideoId(null);
     setActiveVideo(slot);
     setUrlInput(customUrls[slot.id] ?? slot.youtubeEmbedUrl ?? '');
     setUrlError('');
@@ -149,19 +200,29 @@ export function LetsVibeSection() {
                 slot.id in customUrls
                   ? customUrls[slot.id]
                   : slot.youtubeEmbedUrl || undefined;
+              const isClicked = Boolean(clickedVideos[slot.id]);
+              const isHoverPlaying = hoveredVideoId === slot.id && !isClicked;
+              const shouldRenderPlayer = Boolean(connectedEmbed && (isClicked || isHoverPlaying));
+              const iframeSrc = connectedEmbed
+                ? buildYouTubeEmbedUrl(connectedEmbed, {
+                    autoplay: true,
+                    mute: !isClicked,
+                  })
+                : undefined;
 
               return (
                 <article
                   key={slot.id}
-                  className="bg-[#071327] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col"
+                  onMouseEnter={() => handleCardMouseEnter(slot.id, Boolean(connectedEmbed))}
+                  onMouseLeave={() => handleCardMouseLeave(slot.id)}
+                  className="bg-[#071327] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37]/70 transition-colors"
                 >
                   {/* 16:9 Broadcast Frame */}
                   <div className="relative aspect-video bg-gradient-to-br from-[#10284E] to-[#071327] border-b border-[#D4AF37]/20">
-                    {connectedEmbed && loadedVideos[slot.id] ? (
+                    {shouldRenderPlayer && iframeSrc ? (
                       <iframe
-                        src={connectedEmbed}
+                        src={iframeSrc}
                         title={slot.title}
-                        loading="lazy"
                         referrerPolicy="strict-origin-when-cross-origin"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
@@ -171,10 +232,10 @@ export function LetsVibeSection() {
                       <button
                         type="button"
                         onClick={() =>
-                          setLoadedVideos((previous) => ({ ...previous, [slot.id]: true }))
+                          setClickedVideos((previous) => ({ ...previous, [slot.id]: true }))
                         }
                         className="group relative w-full h-full flex items-center justify-center overflow-hidden bg-[#071327] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF37]"
-                        aria-label={`Load video: ${slot.title}`}
+                        aria-label={`Play video: ${slot.title}`}
                       >
                         <img
                           src={`https://i.ytimg.com/vi/${extractYouTubeId(connectedEmbed)}/hqdefault.jpg`}
