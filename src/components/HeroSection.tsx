@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { ArrowDownRight, Mail, User } from 'lucide-react';
 import { EXECUTIVE_HIGHLIGHTS, PORTRAIT_SRC, PROFILE } from '../data/portfolioData';
 import { NamePortraitPreview } from './NamePortraitPreview';
+import { NavPreviewCard } from './NavPreviewCard';
 
 export function HeroSection() {
   const [imgError, setImgError] = useState(false);
+  const [contactPreviewOpen, setContactPreviewOpen] = useState(false);
 
   return (
     <section id="top" className="bg-white border-b border-slate-200/80">
@@ -79,13 +81,33 @@ export function HeroSection() {
                 <ArrowDownRight className="w-4 h-4 text-[#0B1D3A]" />
               </a>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B1D3A] bg-white border border-[#D4AF37] rounded-lg hover:bg-[#FAF5E6] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1D3A]"
+              <div
+                className="relative inline-flex"
+                onMouseEnter={() => setContactPreviewOpen(true)}
+                onMouseLeave={() => setContactPreviewOpen(false)}
+                onFocus={() => setContactPreviewOpen(true)}
+                onBlur={() => setContactPreviewOpen(false)}
               >
-                <Mail className="w-4 h-4 text-[#8B6914]" />
-                <span>Contact Me</span>
-              </a>
+                <a
+                  href="#contact"
+                  onClick={() => setContactPreviewOpen(false)}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B1D3A] bg-white border border-[#D4AF37] rounded-lg hover:bg-[#FAF5E6] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1D3A]"
+                >
+                  <Mail className="w-4 h-4 text-[#8B6914]" />
+                  <span>Contact Me</span>
+                </a>
+
+                <div
+                  aria-hidden={!contactPreviewOpen}
+                  className={`pointer-events-none absolute top-full left-0 mt-3 z-50 origin-top-left transition-all duration-200 ease-out ${
+                    contactPreviewOpen
+                      ? 'opacity-100 translate-y-0 scale-100'
+                      : 'opacity-0 -translate-y-2 scale-95'
+                  }`}
+                >
+                  <NavPreviewCard href="#contact" />
+                </div>
+              </div>
             </div>
           </div>
 

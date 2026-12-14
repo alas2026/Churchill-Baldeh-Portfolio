@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
   EDUCATION_LIST,
@@ -6,12 +7,20 @@ import {
   LANGUAGES,
   LETS_VIBE_DETAILS,
   PROFESSIONAL_INTERESTS,
+  PROFILE,
   SKILL_GROUPS,
+  SOCIAL_CHANNELS,
   VIDEO_PLACEHOLDERS,
   type GalleryCategory,
 } from '../data/portfolioData';
 
-export type NavSectionHref = '#about' | '#experience' | '#lets-vibe' | '#credentials' | '#gallery';
+export type NavSectionHref =
+  | '#about'
+  | '#experience'
+  | '#lets-vibe'
+  | '#credentials'
+  | '#gallery'
+  | '#contact';
 
 interface NavPreviewCardProps {
   href: NavSectionHref;
@@ -45,6 +54,10 @@ const HEADER_META: Record<NavSectionHref, { kicker: string; title: string }> = {
     kicker: '06. Visual Archive',
     title: `Media Gallery · ${GALLERY_ITEMS.length} Photos`,
   },
+  '#contact': {
+    kicker: '07. Enquiries & Representation',
+    title: 'Get in Touch',
+  },
 };
 
 export function NavPreviewCard({ href }: NavPreviewCardProps) {
@@ -62,7 +75,7 @@ export function NavPreviewCard({ href }: NavPreviewCardProps) {
   });
 
   return (
-    <div className="w-[340px] sm:w-[376px] bg-white border border-[#D4AF37]/50 rounded-2xl shadow-2xl overflow-hidden text-left">
+    <div className="w-[340px] sm:w-[376px] max-w-[calc(100vw-3rem)] bg-white border border-[#D4AF37]/50 rounded-2xl shadow-2xl overflow-hidden text-left">
       {/* Navy & Gold Header */}
       <div className="bg-[#0B1D3A] px-5 py-3.5 border-b border-[#D4AF37]/30">
         <p className="text-[11px] font-semibold tracking-wide text-[#DFBC5E]">{meta.kicker}</p>
@@ -199,8 +212,41 @@ export function NavPreviewCard({ href }: NavPreviewCardProps) {
           </div>
         )}
 
+        {href === '#contact' && (
+          <div className="space-y-3">
+            <p className="leading-relaxed text-slate-700">
+              Available for strategic communications, corporate affairs, broadcasting, programme
+              hosting, marketing initiatives and institutional collaboration.
+            </p>
+            <div className="space-y-2 pt-2.5 border-t border-slate-100">
+              <div className="flex items-center gap-2 text-[#0B1D3A]">
+                <Mail className="w-3.5 h-3.5 text-[#8B6914] shrink-0" />
+                <span className="font-semibold truncate">{PROFILE.email}</span>
+              </div>
+              <div className="flex items-center gap-2 text-[#0B1D3A]">
+                <Phone className="w-3.5 h-3.5 text-[#8B6914] shrink-0" />
+                <span className="font-mono tabular-nums font-medium">
+                  {PROFILE.phones.join(' / ')}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 text-[#0B1D3A]">
+                <MapPin className="w-3.5 h-3.5 text-[#8B6914] shrink-0" />
+                <span className="font-medium">{PROFILE.location}</span>
+              </div>
+            </div>
+            <div className="pt-2.5 border-t border-slate-100">
+              <p className="text-[11px] font-semibold text-[#8B6914]">Digital Channels</p>
+              <p className="mt-1 text-slate-700">
+                {SOCIAL_CHANNELS.filter((c) => Boolean(c.url))
+                  .map((c) => c.platform)
+                  .join(' · ')}
+              </p>
+            </div>
+          </div>
+        )}
+
         <p className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-[#8B6914]">
-          Click to view full section ↓
+          {href === '#contact' ? 'Click to open contact form & links ↓' : 'Click to view full section ↓'}
         </p>
       </div>
     </div>

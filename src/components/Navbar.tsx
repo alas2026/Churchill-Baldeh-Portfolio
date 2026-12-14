@@ -81,12 +81,32 @@ export function Navbar() {
 
         {/* Zone 3: Single primary action + mobile menu trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wide text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1D3A]"
+          <div
+            className="relative hidden sm:inline-flex items-center"
+            onMouseEnter={() => setHoveredHref('#contact')}
+            onMouseLeave={() => setHoveredHref((prev) => (prev === '#contact' ? null : prev))}
+            onFocus={() => setHoveredHref('#contact')}
+            onBlur={() => setHoveredHref((prev) => (prev === '#contact' ? null : prev))}
           >
-            Contact Me
-          </a>
+            <a
+              href="#contact"
+              onClick={() => setHoveredHref(null)}
+              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wide text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1D3A]"
+            >
+              Contact Me
+            </a>
+
+            <div
+              aria-hidden={hoveredHref !== '#contact'}
+              className={`pointer-events-none absolute top-full right-0 mt-3 z-50 origin-top-right transition-all duration-200 ease-out ${
+                hoveredHref === '#contact'
+                  ? 'opacity-100 translate-y-0 scale-100'
+                  : 'opacity-0 -translate-y-2 scale-95'
+              }`}
+            >
+              <NavPreviewCard href="#contact" />
+            </div>
+          </div>
 
           <button
             type="button"
