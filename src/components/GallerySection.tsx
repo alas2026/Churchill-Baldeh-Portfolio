@@ -108,7 +108,7 @@ export function GallerySection() {
                   <span>{category}</span>
                   <span
                     className={`font-mono tabular-nums text-[11px] ${
-                      active ? 'text-[#0B1D3A]/80' : 'text-slate-400'
+                      active ? 'text-[#0B1D3A]/80' : 'text-slate-600'
                     }`}
                   >
                     ({count})
