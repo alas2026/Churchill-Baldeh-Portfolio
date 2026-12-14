@@ -21,9 +21,9 @@ export function ContactFooterSection() {
     topic: 'Strategic Communications & Corporate Affairs',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [submissionError, setSubmissionError] = useState('');
+  const [submitted, setSubmitted] = useState(
+    () => new URLSearchParams(window.location.search).get('contact') === 'sent'
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -35,50 +35,7 @@ export function ContactFooterSection() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
-      return;
-    }
 
-    setSending(true);
-    setSubmissionError('');
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/churboy7@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formState.name.trim(),
-          organization: formState.organization.trim() || 'Not provided',
-          email: formState.email.trim(),
-          _replyto: formState.email.trim(),
-          topic: formState.topic,
-          message: formState.message.trim(),
-          _subject: `Portfolio enquiry: ${formState.topic}`,
-          _template: 'table',
-        }),
-      });
-
-      const result = await response.json();
-      if (!response.ok || String(result.success).toLowerCase() !== 'true') {
-        throw new Error(result.message || 'The message could not be sent. Please try again.');
-      }
-
-      setSubmitted(true);
-    } catch (error) {
-      setSubmissionError(
-        error instanceof Error
-          ? error.message
-          : 'Something went wrong. Please try again or email Churchill directly.'
-      );
-    } finally {
-      setSending(false);
-    }
-  };
 
   return (
     <>
@@ -241,7 +198,7 @@ export function ContactFooterSection() {
               {submitted ? (
                 <div className="mt-8 p-6 rounded-xl bg-[#FAF5E6] border border-[#D4AF37]/50 space-y-4" role="status" aria-live="polite">
                   <p className="text-base font-semibold text-[#0B1D3A]">
-                    Inquiry Prepared for {PROFILE.name}
+                    Inquiry Sent to {PROFILE.name}
                   </p>
                   <p className="text-sm text-slate-700 leading-relaxed">
                     Your inquiry has been sent successfully to{' '}
@@ -276,9 +233,13 @@ export function ContactFooterSection() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                <form method="POST" action="https://formsubmit.co/churboy7@gmail.com" className="mt-7 space-y-5">
+                  <input type="hidden" name="_subject" value="New portfolio enquiry" />
+                  <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_next" value="https://churchill-baldeh-portfolio-scap.vercel.app/?contact=sent#contact" />
+                  <input type="hidden" name="_captcha" value="true" />
                   <p className="text-xs text-slate-500" id="contact-form-note">
-                    Your message is sent through our email form service. Churchill can reply directly to your email address.
+                    Your message is sent securely through our email form service. Churchill can reply directly to your email address.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
@@ -290,6 +251,7 @@ export function ContactFooterSection() {
                       </label>
                       <input
                         id="contact-name"
+                        name="name"
                         type="text"
                         autoComplete="name"
                         maxLength={100}
@@ -311,6 +273,7 @@ export function ContactFooterSection() {
                       </label>
                       <input
                         id="contact-org"
+                        name="organization"
                         type="text"
                         autoComplete="organization"
                         maxLength={120}
@@ -334,6 +297,7 @@ export function ContactFooterSection() {
                       </label>
                       <input
                         id="contact-email"
+                        name="email"
                         type="email"
                         autoComplete="email"
                         maxLength={254}
@@ -355,6 +319,7 @@ export function ContactFooterSection() {
                       </label>
                       <select
                         id="contact-topic"
+                        name="topic"
                         value={formState.topic}
                         onChange={(e) =>
                           setFormState((prev) => ({ ...prev, topic: e.target.value }))
@@ -379,6 +344,7 @@ export function ContactFooterSection() {
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       rows={5}
                       maxLength={4000}
                       required
@@ -391,11 +357,7 @@ export function ContactFooterSection() {
                     />
                   </div>
 
-                  {submissionError && (
-                    <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3" role="alert">
-                      {submissionError} You can also email {PROFILE.email} directly.
-                    </p>
-                  )}
+
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <p className="text-xs text-slate-500">
@@ -403,11 +365,10 @@ export function ContactFooterSection() {
                     </p>
                     <button
                       type="submit"
-                      disabled={sending}
                       className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0"
                     >
                       <Send className="w-4 h-4 text-[#0B1D3A]" />
-                      <span>{sending ? 'Sending...' : 'Send Message'}</span>
+                      <span>'Send Message'</span>
                     </button>
                   </div>
                 </form>
