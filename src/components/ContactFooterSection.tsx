@@ -22,6 +22,8 @@ export function ContactFooterSection() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submissionError, setSubmissionError] = useState('');
 
   const handleCopyEmail = async () => {
     try {
@@ -33,19 +35,50 @@ export function ContactFooterSection() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
       return;
     }
-    setSubmitted(true);
-  };
 
-  const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `${formState.topic} — Inquiry from ${formState.name || 'Portfolio Visitor'}`
-  )}&body=${encodeURIComponent(
-    `Name: ${formState.name}\nOrganization: ${formState.organization || 'N/A'}\nReply Email: ${formState.email}\n\n${formState.message}`
-  )}`;
+    setSending(true);
+    setSubmissionError('');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/churboy7@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name.trim(),
+          organization: formState.organization.trim() || 'Not provided',
+          email: formState.email.trim(),
+          _replyto: formState.email.trim(),
+          topic: formState.topic,
+          message: formState.message.trim(),
+          _subject: `Portfolio enquiry: ${formState.topic}`,
+          _template: 'table',
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || String(result.success).toLowerCase() !== 'true') {
+        throw new Error(result.message || 'The message could not be sent. Please try again.');
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please try again or email Churchill directly.'
+      );
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <>
@@ -211,23 +244,23 @@ export function ContactFooterSection() {
                     Inquiry Prepared for {PROFILE.name}
                   </p>
                   <p className="text-sm text-slate-700 leading-relaxed">
-                    Your inquiry details have been prepared. Click below to open your email
-                    client and send directly to{' '}
-                    <span className="font-semibold text-[#0B1D3A]">{PROFILE.email}</span>, or reset
-                    the form to draft another message.
+                    Your inquiry has been sent successfully to{' '}
+                    <span className="font-semibold text-[#0B1D3A]">{PROFILE.email}</span>.
+                    Churchill can now review your message and reply to the email address you provided.
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
-                      href={mailtoHref}
+                      href={`mailto:${PROFILE.email}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] transition-colors"
                     >
                       <Mail className="w-4 h-4 text-[#0B1D3A]" />
-                      <span>Open in Email Client</span>
+                      <span>Email Churchill</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
+                        setSubmissionError('');
                         setFormState({
                           name: '',
                           organization: '',
@@ -245,7 +278,7 @@ export function ContactFooterSection() {
               ) : (
                 <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                   <p className="text-xs text-slate-500" id="contact-form-note">
-                    This form prepares a message in your email application; it does not send automatically.
+                    Your message is sent through our email form service. Churchill can reply directly to your email address.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
@@ -358,16 +391,23 @@ export function ContactFooterSection() {
                     />
                   </div>
 
+                  {submissionError && (
+                    <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3" role="alert">
+                      {submissionError} You can also email {PROFILE.email} directly.
+                    </p>
+                  )}
+
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <p className="text-xs text-slate-500">
-                      Direct correspondence to {PROFILE.email}
+                      Messages are delivered to {PROFILE.email}
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] transition-colors duration-150 whitespace-nowrap shrink-0"
+                      disabled={sending}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0"
                     >
                       <Send className="w-4 h-4 text-[#0B1D3A]" />
-                      <span>Prepare Inquiry</span>
+                      <span>{sending ? 'Sending...' : 'Send Message'}</span>
                     </button>
                   </div>
                 </form>
