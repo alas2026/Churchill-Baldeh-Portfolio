@@ -229,7 +229,7 @@ export function ContactFooterSection() {
                   </div>
                 </div>
               ) : (
-                <form id="churchill-contact-form" method="POST" action="https://formsubmit.co/churboy7@gmail.com" target="_blank" className="mt-7 space-y-5">
+                <form id="churchill-contact-form" method="POST" action="https://formsubmit.co/churboy7@gmail.com" className="mt-7 space-y-5">
                   <input type="hidden" name="_subject" value="New message from Churchill Baldeh’s portfolio" />
                   <input type="hidden" name="_template" value="table" />
                   <input type="hidden" name="_next" value="https://churchill-baldeh-portfolio-scap.vercel.app/?contact=sent#contact" />
