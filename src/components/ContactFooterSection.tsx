@@ -14,12 +14,10 @@ import { NamePortraitPreview } from './NamePortraitPreview';
 export function ContactFooterSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeSocialNote, setActiveSocialNote] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
-    organization: '',
     email: '',
-    topic: 'Strategic Communications & Corporate Affairs',
+    subject: 'Strategic Communications & Corporate Affairs',
     message: '',
   });
   const [submitted, setSubmitted] = useState(
@@ -189,11 +187,10 @@ export function ContactFooterSection() {
             {/* Right Inquiry Form */}
             <div className="lg:col-span-7 bg-white border border-[#D4AF37]/40 rounded-2xl p-7 sm:p-10">
               <h3 className="font-display text-2xl font-bold text-[#0B1D3A]">
-                Send a Professional Inquiry
+                Send a Message
               </h3>
               <p className="mt-1.5 text-sm text-slate-600">
-                Compose a message directly for Churchill Baldeh regarding media engagements,
-                marketing projects or corporate affairs opportunities.
+                Fill out the form below to initiate correspondence directly with Churchill Baldeh.
               </p>
 
               {submitted ? (
@@ -218,12 +215,10 @@ export function ContactFooterSection() {
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
-                        setIsSubmitting(false);
-                        setFormState({
+                                setFormState({
                           name: '',
-                          organization: '',
                           email: '',
-                          topic: 'Strategic Communications & Corporate Affairs',
+                          subject: 'Strategic Communications & Corporate Affairs',
                           message: '',
                         });
                       }}
@@ -234,106 +229,84 @@ export function ContactFooterSection() {
                   </div>
                 </div>
               ) : (
-                <form method="POST" action="https://formsubmit.co/churboy7@gmail.com" onSubmit={() => setIsSubmitting(true)} className="mt-7 space-y-5">
-                  <input type="hidden" name="_subject" value="New portfolio enquiry" />
+                <form method="POST" action="https://formsubmit.co/churboy7@gmail.com" className="mt-7 space-y-5">
+                  <input type="hidden" name="_subject" value="New message from Churchill Baldeh’s portfolio" />
                   <input type="hidden" name="_template" value="table" />
                   <input type="hidden" name="_next" value="https://churchill-baldeh-portfolio-scap.vercel.app/?contact=sent#contact" />
                   <input type="hidden" name="_captcha" value="true" />
                   <p className="text-xs text-slate-500" id="contact-form-note">
-                    Your message is sent securely through our email form service. Churchill can reply directly to your email address.
+                    Messages are sent through FormSubmit.co to churboy7@gmail.com. Churchill can reply directly to your email address.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-xs font-semibold text-[#0B1D3A] mb-2"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        maxLength={100}
-                        required
-                        value={formState.name}
-                        onChange={(e) =>
-                          setFormState((prev) => ({ ...prev, name: e.target.value }))
-                        }
-                        placeholder="Your full name"
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="contact-org"
-                        className="block text-xs font-semibold text-[#0B1D3A] mb-2"
-                      >
-                        Organization / Institution
-                      </label>
-                      <input
-                        id="contact-org"
-                        name="organization"
-                        type="text"
-                        autoComplete="organization"
-                        maxLength={120}
-                        value={formState.organization}
-                        onChange={(e) =>
-                          setFormState((prev) => ({ ...prev, organization: e.target.value }))
-                        }
-                        placeholder="Company or agency (optional)"
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
-                      />
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold text-[#0B1D3A] mb-2"
+                    >
+                      Your Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      maxLength={100}
+                      required
+                      value={formState.name}
+                      onChange={(e) =>
+                        setFormState((prev) => ({ ...prev, name: e.target.value }))
+                      }
+                      placeholder="Your full name"
+                      className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
+                    />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block text-xs font-semibold text-[#0B1D3A] mb-2"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        maxLength={254}
-                        required
-                        value={formState.email}
-                        onChange={(e) =>
-                          setFormState((prev) => ({ ...prev, email: e.target.value }))
-                        }
-                        placeholder="you@example.com"
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="contact-topic"
-                        className="block text-xs font-semibold text-[#0B1D3A] mb-2"
-                      >
-                        Inquiry Area
-                      </label>
-                      <select
-                        id="contact-topic"
-                        name="topic"
-                        value={formState.topic}
-                        onChange={(e) =>
-                          setFormState((prev) => ({ ...prev, topic: e.target.value }))
-                        }
-                        className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
-                      >
-                        <option>Strategic Communications &amp; Corporate Affairs</option>
-                        <option>Television Presenting &amp; Event Hosting</option>
-                        <option>Let&apos;s Vibe Collaboration &amp; Media</option>
-                        <option>Marketing &amp; Brand Promotion</option>
-                        <option>General Professional Inquiry</option>
-                      </select>
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold text-[#0B1D3A] mb-2"
+                    >
+                      Your Email *
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
+                      value={formState.email}
+                      onChange={(e) =>
+                        setFormState((prev) => ({ ...prev, email: e.target.value }))
+                      }
+                      placeholder="you@example.com"
+                      className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-subject"
+                      className="block text-xs font-semibold text-[#0B1D3A] mb-2"
+                    >
+                      Subject *
+                    </label>
+                    <select
+                      id="contact-subject"
+                      name="subject"
+                      required
+                      value={formState.subject}
+                      onChange={(e) =>
+                        setFormState((prev) => ({ ...prev, subject: e.target.value }))
+                      }
+                      className="w-full px-4 py-3 text-sm bg-[#F8F9FB] border border-slate-200 rounded-lg text-[#1E2430] focus:outline-none focus:bg-white focus:border-[#D4AF37]"
+                    >
+                      <option>Strategic Communications &amp; Corporate Affairs</option>
+                      <option>Television Presenting &amp; Event Hosting</option>
+                      <option>Let&apos;s Vibe Collaboration &amp; Media</option>
+                      <option>Marketing &amp; Brand Promotion</option>
+                      <option>General Professional Networking</option>
+                      <option>Other Professional Enquiries</option>
+                    </select>
                   </div>
 
                   <div>
@@ -341,7 +314,7 @@ export function ContactFooterSection() {
                       htmlFor="contact-message"
                       className="block text-xs font-semibold text-[#0B1D3A] mb-2"
                     >
-                      Message
+                      Message *
                     </label>
                     <textarea
                       id="contact-message"
@@ -362,14 +335,14 @@ export function ContactFooterSection() {
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <p className="text-xs text-slate-500">
-                      Messages are delivered to {PROFILE.email}
+                      Deliveries are routed directly to {PROFILE.email}
                     </p>
                     <button
                       type="submit"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0"
                     >
                       <Send className="w-4 h-4 text-[#0B1D3A]" />
-                      <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
+                      <span>Send Message</span>
                     </button>
                   </div>
                 </form>
