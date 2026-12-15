@@ -14,6 +14,7 @@ import { NamePortraitPreview } from './NamePortraitPreview';
 export function ContactFooterSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeSocialNote, setActiveSocialNote] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
     organization: '',
@@ -217,7 +218,7 @@ export function ContactFooterSection() {
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
-                        setSubmissionError('');
+                        setIsSubmitting(false);
                         setFormState({
                           name: '',
                           organization: '',
@@ -233,7 +234,7 @@ export function ContactFooterSection() {
                   </div>
                 </div>
               ) : (
-                <form method="POST" action="https://formsubmit.co/churboy7@gmail.com" className="mt-7 space-y-5">
+                <form method="POST" action="https://formsubmit.co/churboy7@gmail.com" onSubmit={() => setIsSubmitting(true)} className="mt-7 space-y-5">
                   <input type="hidden" name="_subject" value="New portfolio enquiry" />
                   <input type="hidden" name="_template" value="table" />
                   <input type="hidden" name="_next" value="https://churchill-baldeh-portfolio-scap.vercel.app/?contact=sent#contact" />
@@ -368,7 +369,7 @@ export function ContactFooterSection() {
                       className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1D3A] bg-[#D4AF37] rounded-lg hover:bg-[#DFBC5E] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0"
                     >
                       <Send className="w-4 h-4 text-[#0B1D3A]" />
-                      <span>'Send Message'</span>
+                      <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
                     </button>
                   </div>
                 </form>
